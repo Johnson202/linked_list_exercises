@@ -35,6 +35,32 @@ class CircularLinkedList:
             curr = curr.next
         return None
     
+    def delete_node(self, val):
+        if not self.head:
+            return
+        curr = self.head
+        # if val to delete is head node
+        if curr.value == val:
+            while curr.next:
+                if curr.next == self.head:
+                    # covers edge case where ll is comprised of just 1 node to be deleted
+                    if curr == self.head:
+                        self.head = None
+                        return
+                    curr.next = self.head.next
+                    self.head = curr.next
+                    return
+                curr = curr.next
+        while curr.next and curr.next != self.head:
+            prev = curr
+            curr = curr.next
+            if curr.value == val:
+                prev.next = curr.next
+                return
+        return
+        
+    
+    
 cll = CircularLinkedList()
 for val in ["Nick", "Jesse", "Francisco", "Saipher", "Kevin"]:
     cll.add_node(val)
