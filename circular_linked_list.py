@@ -67,3 +67,13 @@ for val in ["Nick", "Jesse", "Francisco", "Saipher", "Kevin"]:
     
 # cll.iterate()
 print(cll.head.next.next.next.next.next) #loops back
+print(cll.delete_node("Nick")) #None
+cll_node = cll.head
+while cll_node and cll_node.next != cll.head:
+    cll_node = cll_node.next
+    print(cll_node.next)
+print(cll.delete_node("Kevin"))
+cll_node = cll.head
+while cll_node and cll_node.next != cll.head:
+    cll_node = cll_node.next
+    print(cll_node.next)
